@@ -1,0 +1,486 @@
+/* =========================================
+   RECIPEFINDER
+   Estilos generales de la aplicación
+   Proyecto académico EBC
+   ========================================= */
+
+/* Importación de tipografías */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,500&display=swap');
+
+/* Paleta de colores */
+
+:root {
+    --verde: #35543a;
+    --verde-oscuro: #263d2a;
+    --verde-claro: #e4e9dc;
+    --beige: #f1ede2;
+    --fondo: #faf9f5;
+    --terracota: #c48c65;
+    --blanco: #ffffff;
+    --texto: #292f29;
+    --gris: #70766d;
+    --borde: #e5e3da;
+}
+
+/* Configuración general */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background-color: var(--fondo);
+    color: var(--texto);
+    font-family: 'DM Sans', Arial, sans-serif;
+    line-height: 1.7;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;
+}
+
+img {
+    max-width: 100%;
+}
+
+a {
+    color: var(--verde);
+    text-decoration: none;
+}
+
+a:hover {
+    color: var(--verde-oscuro);
+}
+
+/* Tipografías */
+
+h1,
+h2,
+h3,
+h4 {
+    font-family: 'Playfair Display', Georgia, serif;
+    color: var(--verde);
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+h1 {
+    font-size: clamp(2.4rem, 5vw, 4rem);
+    margin: 18px 0;
+}
+
+h2 {
+    font-size: clamp(1.7rem, 3vw, 2.3rem);
+    margin-bottom: 20px;
+}
+
+h3 {
+    font-size: 1.5rem;
+}
+
+p {
+    color: var(--gris);
+}
+
+em {
+    color: #a66b43;
+}
+
+/* Barra de navegación */
+
+.navbar {
+    padding: 18px 0;
+    border-bottom: 1px solid var(--borde);
+}
+
+.navbar-brand {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1.7rem;
+    font-weight: 700;
+    color: var(--verde);
+}
+
+.navbar-brand:hover {
+    color: var(--verde-oscuro);
+}
+
+.nav-link {
+    color: var(--verde);
+    font-weight: 500;
+    margin-left: 15px;
+    transition: color 0.2s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: #a66b43 !important;
+}
+
+.navbar-toggler {
+    border: 1px solid var(--borde);
+}
+
+/* Banner principal */
+
+.hero {
+    background-color: var(--beige);
+    overflow: hidden;
+}
+
+.hero small {
+    color: var(--verde);
+    font-weight: 700;
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+}
+
+.hero p {
+    font-size: 1.05rem;
+    max-width: 600px;
+    margin-bottom: 25px;
+}
+
+.hero-img {
+    width: 100%;
+    height: 380px;
+    object-fit: cover;
+    border-radius: 20px;
+}
+
+/* Botones */
+
+.btn {
+    border-radius: 10px;
+    padding: 12px 22px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+.btn-success {
+    background-color: var(--verde);
+    border-color: var(--verde);
+    color: var(--blanco);
+}
+
+.btn-success:hover,
+.btn-success:focus,
+.btn-success:active {
+    background-color: var(--verde-oscuro) !important;
+    border-color: var(--verde-oscuro) !important;
+    color: var(--blanco) !important;
+}
+
+.btn-outline-success {
+    border-color: var(--verde);
+    color: var(--verde);
+}
+
+.btn-outline-success:hover {
+    background-color: var(--verde);
+    border-color: var(--verde);
+    color: var(--blanco);
+}
+
+/* Formularios y buscador */
+
+.form-control {
+    border: 1px solid var(--borde);
+    border-radius: 10px;
+    padding: 13px 16px;
+    background-color: var(--blanco);
+    font-family: 'DM Sans', Arial, sans-serif;
+}
+
+.form-control:focus {
+    border-color: var(--verde);
+    box-shadow: 0 0 0 3px rgba(53, 84, 58, 0.12);
+}
+
+.form-control::placeholder {
+    color: #92968e;
+}
+
+.hero form .flex-fill {
+    flex: 1 1 200px !important;
+    width: auto;
+    min-width: 0;
+}
+
+/* Tarjetas de recetas */
+
+.card,
+.recipe-card,
+.category-card {
+    background-color: var(--blanco);
+    border: 1px solid var(--borde);
+    border-radius: 18px;
+    overflow: hidden;
+    height: 100%;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+    transition: transform 0.25s ease,
+                box-shadow 0.25s ease;
+}
+
+.card:hover,
+.recipe-card:hover,
+.category-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.09);
+}
+
+.card-img-top,
+.recipe-card img,
+.category-card img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+}
+
+.card-body {
+    padding: 22px;
+}
+
+.card-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    color: var(--verde);
+    font-size: 1.35rem;
+    margin-bottom: 12px;
+    overflow-wrap: anywhere;
+}
+
+.card-text {
+    font-size: 0.95rem;
+    color: var(--gris);
+}
+
+/* Etiquetas de categorías */
+
+.badge {
+    background-color: var(--verde-claro);
+    color: var(--verde);
+    padding: 8px 12px;
+    border-radius: 20px;
+    font-weight: 500;
+}
+
+/* Detalle de receta */
+
+.recipe-image,
+.detail-img,
+.recipe-detail-img {
+    width: 100%;
+    max-height: 480px;
+    object-fit: cover;
+    border-radius: 20px;
+}
+
+#recipe-detail {
+    background-color: var(--blanco);
+    border: 1px solid var(--borde);
+    border-radius: 20px;
+    padding: 30px;
+}
+
+#recipe-detail h2 {
+    margin-bottom: 20px;
+}
+
+#recipe-detail h3 {
+    margin-top: 25px;
+    margin-bottom: 15px;
+}
+
+/* Ingredientes */
+
+.ingredients-list,
+.ingredient-list {
+    list-style: none;
+    padding: 0;
+}
+
+.ingredients-list li,
+.ingredient-list li {
+    padding: 12px 0;
+    border-bottom: 1px solid var(--borde);
+    color: var(--texto);
+}
+
+.ingredients-list li::before,
+.ingredient-list li::before {
+    content: "✓";
+    color: var(--verde);
+    font-weight: bold;
+    margin-right: 10px;
+}
+
+/* Instrucciones de preparación */
+
+.instructions {
+    white-space: pre-line;
+    line-height: 1.9;
+    color: var(--texto);
+}
+
+/* Botones de favoritos */
+
+.favorite-btn {
+    border: 1px solid var(--verde);
+    border-radius: 10px;
+    padding: 10px 16px;
+    background-color: var(--blanco);
+    color: var(--verde);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.favorite-btn:hover,
+.favorite-btn.active {
+    background-color: var(--verde-claro);
+    color: var(--verde-oscuro);
+}
+
+/* Mensajes de carga y errores */
+
+#status {
+    color: var(--gris);
+    font-size: 1rem;
+}
+
+#status:empty {
+    display: none;
+}
+
+.empty-state {
+    background-color: var(--blanco);
+    padding: 45px 20px;
+    text-align: center;
+    border: 1px solid var(--borde);
+    border-radius: 18px;
+}
+
+.alert {
+    border-radius: 12px;
+}
+
+/* Accesibilidad */
+
+a:focus-visible,
+button:focus-visible {
+    outline: 3px solid var(--terracota);
+    outline-offset: 4px;
+}
+
+/* Pie de página */
+
+footer {
+    background-color: var(--beige);
+    border-top: 1px solid var(--borde);
+    color: var(--gris);
+    font-size: 0.9rem;
+    margin-top: 40px;
+}
+
+footer a {
+    color: var(--verde);
+    font-weight: 700;
+}
+
+/* =========================================
+   DISEÑO RESPONSIVO
+   ========================================= */
+
+/* Tabletas */
+
+@media (max-width: 991px) {
+
+    .hero-img {
+        height: 300px;
+    }
+
+    .card-img-top,
+    .recipe-card img,
+    .category-card img {
+        height: 210px;
+    }
+
+}
+
+/* Teléfonos celulares */
+
+@media (max-width: 767px) {
+
+    .navbar-brand {
+        font-size: 1.4rem;
+    }
+
+    .nav-link {
+        margin-left: 0;
+        padding: 12px 0;
+    }
+
+    .hero {
+        padding: 25px !important;
+    }
+
+    .hero h1 {
+        font-size: 2.5rem;
+    }
+
+    .hero-img {
+        height: 240px;
+    }
+
+    .hero form {
+        flex-direction: column;
+    }
+
+    .hero form .flex-fill {
+        flex: 1 1 auto !important;
+        width: 100%;
+    }
+
+    .hero form .btn {
+        width: 100%;
+    }
+
+    .card-img-top,
+    .recipe-card img,
+    .category-card img {
+        height: 240px;
+    }
+
+    #recipe-detail {
+        padding: 18px;
+    }
+
+    footer {
+        font-size: 0.8rem;
+    }
+
+}
+
+/* Reducir animaciones si el usuario lo solicita */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition: none !important;
+        animation: none !important;
+    }
+
+}
